@@ -63,7 +63,9 @@ def get_playlist_songs(playlist_id: str) -> list[dict]:
         .all()
     )
 
-    return [song.to_dict() for song in songs[:-1]]
+    # Return every song. A previous [:-1] slice dropped the last (highest
+    # position) song, which is always the most recently added one.
+    return [song.to_dict() for song in songs]
 
 
 def get_playlist(playlist_id: str) -> dict:
